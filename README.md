@@ -24,6 +24,62 @@
 
 ---
 
+## 🗺️ System Flow & Architecture
+
+KebDee supports dual sync modes: manual import of offline chat exports, and real-time capture via the LINE Messaging API. Below is the system flow and integration diagram:
+
+```mermaid
+graph TD
+    %% Define styles
+    classDef main fill:#e6f9ed,stroke:#06C755,stroke-width:2px,color:#05a346;
+    classDef ext fill:#f3f4f6,stroke:#9ca3af,stroke-width:2px;
+    classDef storage fill:#eff6ff,stroke:#3b82f6,stroke-width:2px,color:#1e3a8a;
+
+    subgraph ExternalServices["External Services"]
+        LineApp["LINE Mobile / Desktop App"]
+        LineServer["LINE Messaging Server API"]
+        LineCDN["LINE CDN / Media Server"]
+    end
+
+    subgraph KebDeeServer["KebDee self-hosted App (Next.js)"]
+        WebhookAPI["Webhook API<br/>(/api/webhook/line)"]
+        ImportAPI["Import API<br/>(/api/import)"]
+        WebUI["Web UI Dashboard & Gallery<br/>(React / Client)"]
+    end
+
+    subgraph DataStorage["Data & Asset Storage"]
+        SQLiteDB[("SQLite Database<br/>(dev.db via Prisma)")]
+        LocalMedia[("Media File Storage<br/>(public/storage/)")]
+    end
+
+    %% Flows
+    %% Manual import path
+    LineApp -->|1. Export Chat log .txt & media| UserComputer(["User's Computer"])
+    UserComputer -->|2. Drag & Drop Upload| ImportAPI
+    ImportAPI -->|3. Save parsed messages| SQLiteDB
+    ImportAPI -->|3. Write attachment files| LocalMedia
+
+    %% Real-time Sync path
+    LineApp -->|1. Send Message / Media| LineServer
+    LineServer -->|2. HTTP POST Event Payload| WebhookAPI
+    WebhookAPI -->|3. Query Media binary| LineCDN
+    LineCDN -->|4. Return Media payload| WebhookAPI
+    WebhookAPI -->|5. Insert text & metadata| SQLiteDB
+    WebhookAPI -->|5. Save downloaded media| LocalMedia
+
+    %% Web UI presentation
+    WebUI -->|Read rooms, messages & senders| SQLiteDB
+    WebUI -->|Retrieve images, videos & audio| LocalMedia
+    Browser(["User's Browser"]) -->|View Chat Simulator & Gallery| WebUI
+
+    %% Apply styles
+    class WebhookAPI,ImportAPI,WebUI main;
+    class LineApp,LineServer,LineCDN ext;
+    class SQLiteDB,LocalMedia storage;
+```
+
+---
+
 ## 📸 Interface Preview
 
 Here are the designs and layout previews of KebDee:
