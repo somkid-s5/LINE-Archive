@@ -1,0 +1,38 @@
+# Ignore dependencies
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Ignore Next.js build directories
+.next
+out
+build
+*.tsbuildinfo
+next-env.d.ts
+
+# Ignore local database and Docker volume mounts
+*.db
+*.db-journal
+local_data/
+
+# Ignore user media storage
+public/storage/
+
+# Ignore env config secrets
+.env
+.env*.local
+
+# Ignore version control and IDE configuration
+.git
+.gitignore
+.vscode/
+.idea/
+
+# Ignore local scratch / design assets
+scratch/
+stitch_assets/
+logo_kebdee.png
+README.md
+SETUP.md

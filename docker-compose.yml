@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: line-archive-web
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - DATABASE_URL=file:/app/db/dev.db
+    volumes:
+      - ./local_data/db:/app/db
+      - ./local_data/storage:/app/public/storage
+    restart: always

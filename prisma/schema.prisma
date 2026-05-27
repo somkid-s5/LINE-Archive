@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model ChatRoom {
+  id              String    @id @default(uuid())
+  title           String
+  avatar          String?
+  lastMessage     String?
+  lastMessageTime DateTime?
+  createdAt       DateTime  @default(now())
+  messages        Message[]
+}
+
+model Message {
+  id           Int      @id @default(autoincrement())
+  chatRoomId   String
+  chatRoom     ChatRoom @relation(fields: [chatRoomId], references: [id], onDelete: Cascade)
+  senderName   String
+  timestamp    DateTime
+  messageText  String?
+  isSelf       Boolean  @default(false)
+  mediaType    String   @default("TEXT") // TEXT, IMAGE, VIDEO, FILE
+  mediaPath    String?  // Relative URL path, e.g., /storage/ROOM_ID/filename.jpg
+  mediaName    String?
+  mediaSize    Int?
+}

@@ -39,3 +39,16 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/src/generated/prisma
+
+# local databases
+*.db
+*.db-journal
+
+# local docker mounts
+/local_data
+
+# local attachment storage
+/public/storage/
+
