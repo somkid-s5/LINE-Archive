@@ -22,6 +22,10 @@
 
 **KebDee** (เก็บดี) is an offline-first dashboard designed to serve as a secure archive and real-time backup repository for your LINE chat rooms. It provides a gorgeous LINE-like Chat Simulator UI to read, search, filter, and inspect text messages, and a folder-based Media Gallery to sort, preview, and download chat media (photos, videos, audio clips, and files).
 
+<p align="center">
+  <img src="docs/images/dashboard.png" alt="KebDee Dashboard UI" width="100%" />
+</p>
+
 ---
 
 ## 🗺️ System Flow & Architecture
