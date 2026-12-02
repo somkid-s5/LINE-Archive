@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="logo_kebdee.png" alt="KebDee Logo" width="380" />
+  <img src="docs/images/dashboard.png" alt="KebDee empty-state dashboard" width="100%" />
 </p>
 
 <h1 align="center">KebDee (เก็บดี) 📥💬</h1>
 
 <p align="center">
-  A premium, self-hosted offline viewer and real-time backup search dashboard for your <b>LINE Chat histories</b>.
+  A self-hosted offline viewer and backup search dashboard for your <b>LINE Chat histories</b>.
 </p>
 
 <p align="center">
@@ -18,9 +18,9 @@
 
 ---
 
-## 🌟 Overview
+## Overview
 
-**KebDee** (เก็บดี) is an offline-first dashboard designed to serve as a secure archive and real-time backup repository for your LINE chat rooms. It provides a gorgeous LINE-like Chat Simulator UI to read, search, filter, and inspect text messages, and a folder-based Media Gallery to sort, preview, and download chat media (photos, videos, audio clips, and files).
+**KebDee** (เก็บดี) is an offline-first dashboard designed to serve as a secure archive and real-time backup repository for your LINE chat rooms. It provides a LINE-like Chat Simulator UI to read, search, filter, and inspect text messages, and a folder-based Media Gallery to sort, preview, and download chat media (photos, videos, audio clips, and files).
 
 <p align="center">
   <img src="docs/images/dashboard.png" alt="KebDee Dashboard UI" width="100%" />
@@ -84,9 +84,9 @@ graph TD
 
 ---
 
-## 📸 Interface Preview
+## Product previews
 
-Here are the designs and layout previews of KebDee:
+The dashboard above is an existing application screenshot with an empty chat list. The following are design mockups, not verified live screenshots:
 
 <p align="center">
   <b>1. Main Chat Simulator Dashboard</b><br/>
@@ -109,7 +109,7 @@ Here are the designs and layout previews of KebDee:
 
 ---
 
-## ⚡ Key Features
+## Features
 
 * **Dual Sync Options**:
   * 🔄 **Real-Time Sync**: Integrates with a LINE Messaging API Webhook bot to stream events directly into the database, downloading images, videos, and audio attachments automatically.
@@ -121,7 +121,7 @@ Here are the designs and layout previews of KebDee:
 
 ---
 
-## 🛠️ Technology Stack
+## Tech stack
 
 | Component | Technology | Description |
 |---|---|---|
@@ -133,11 +133,11 @@ Here are the designs and layout previews of KebDee:
 
 ---
 
-## 🚀 Getting Started (Quick Run)
+## Local development
 
 ### 1. Install Dependencies
 ```bash
-npm install
+npm ci
 ```
 
 ### 2. Configure Environment (`.env`)
@@ -161,7 +161,7 @@ npx prisma db push
 ```bash
 npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000) to access the dashboard.
+Open [http://localhost:3000](http://localhost:3000) to access the dashboard. Use synthetic chat data for demos; keep personal messages, media, tokens and database files out of Git. Webhook capture is limited to events delivered to the configured LINE bot.
 
 ---
 
