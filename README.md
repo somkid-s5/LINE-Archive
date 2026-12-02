@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/dashboard.png" alt="KebDee empty-state dashboard" width="100%" />
+  <img src="assets/readme/cover.svg" alt="KebDee product cover" width="100%" />
 </p>
 
 <h1 align="center">KebDee (เก็บดี) 📥💬</h1>
