@@ -1,0 +1,13 @@
+============================================================
+BANGKOK DC1 - MORNING INFRASTRUCTURE HEALTH CHECK REPORT
+Date: 2026-12-05 09:15 (UTC+7)
+Operator: Somkid S.
+============================================================
+
+[OK] VMware vCenter (vcenter-prod): 42/42 ESXi hosts connected
+[OK] Pure Storage SAN-PURE-01: Latency 0.4ms, Dual FC paths active
+[OK] Oracle 19c (ORA19C-CORE): Listener UP, RMAN archivelog backup OK
+[OK] Veritas NetBackup: 100% overnight jobs completed with Status 0
+[OK] Core Switch SW-CORE-01: 0 CRC errors, uplink utilization 26%
+
+Summary: All production services healthy. Ready for business hours.

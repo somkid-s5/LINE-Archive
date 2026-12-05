@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440">
+  <rect width="800" height="440" rx="16" fill="#0d1117"/>
+  <text x="36" y="46" fill="#e6edf3" font-family="monospace" font-size="20" font-weight="bold">Core Migration · vSphere 8.0 U2 Cutover</text>
+  <text x="36" y="70" fill="#7d8590" font-family="monospace" font-size="12">Maintenance Window: Saturday 01:00 – 04:00 (UTC+7)</text>
+  <rect x="48" y="115" width="210" height="44" rx="8" fill="#10b981"/>
+  <text x="153" y="142" fill="#06080a" font-family="monospace" font-size="13" text-anchor="middle" font-weight="bold">01:00 NetBackup Snapshot</text>
+  <rect x="240" y="185" width="230" height="44" rx="8" fill="#38bdf8"/>
+  <text x="355" y="212" fill="#06080a" font-family="monospace" font-size="13" text-anchor="middle" font-weight="bold">01:45 vMotion Evacuate</text>
+  <rect x="440" y="255" width="220" height="44" rx="8" fill="#a855f7"/>
+  <text x="550" y="282" fill="#ffffff" font-family="monospace" font-size="13" text-anchor="middle" font-weight="bold">02:30 ESXi 8.0 Upgrade</text>
+  <rect x="590" y="325" width="165" height="44" rx="8" fill="#f59e0b"/>
+  <text x="672" y="352" fill="#06080a" font-family="monospace" font-size="13" text-anchor="middle" font-weight="bold">03:30 Smoke Test</text>
+</svg>

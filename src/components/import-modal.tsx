@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import { Upload, X, FileText, Image as ImageIcon, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
+import { Upload, X, FileText, Image as ImageIcon, CheckCircle2, Loader2, AlertCircle, Sparkles } from "lucide-react";
+import { isDemoMode } from "@/lib/demo";
 
 interface ImportModalProps {
   isOpen: boolean;
@@ -19,8 +20,29 @@ export default function ImportModal({ isOpen, onClose, onImportSuccess }: Import
 
   const txtInputRef = useRef<HTMLInputElement>(null);
   const mediaInputRef = useRef<HTMLInputElement>(null);
+  const demoEnabled = isDemoMode();
 
   if (!isOpen) return null;
+
+  const handleLoadSample = () => {
+    const sampleTxt = [
+      "[LINE] Chat history with Cloud Ops Team",
+      "Saved on: 2026/12/05 10:00",
+      "",
+      "2026/12/05(Sat)",
+      "09:10\tSomkid\tทดสอบนำเข้าไฟล์ประวัติแชท LINE ขึ้น Cloudflare D1 ครับ",
+      "09:11\tNattapong\tรับทราบครับ เดี๋ยวเช็กผังระบบและไฟล์รายงานด้วยเลย",
+      "09:12\tSomkid\t[รูปภาพ]",
+      "09:13\tSomkid\t[ไฟล์] morning-check-report.txt",
+      "09:15\tNattapong\tเรียบร้อยครับ ระบบค้นหาข้อความและ Media Gallery ทำงานครบ!",
+    ].join("\n");
+    const sampleFile = new File([sampleTxt], "Cloud_Ops_Team_LINE.txt", {
+      type: "text/plain",
+    });
+    setTxtFile(sampleFile);
+    setSelfName("Somkid");
+    setError(null);
+  };
 
   const handleTxtDrop = (e: React.DragEvent) => {
     e.preventDefault();
@@ -112,6 +134,22 @@ export default function ImportModal({ isOpen, onClose, onImportSuccess }: Import
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-6">
+          {demoEnabled && (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-500/30 bg-emerald-50 p-3.5 text-xs text-emerald-950">
+              <div className="flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-emerald-600 shrink-0" />
+                <span>Don&apos;t have a LINE `.txt` export handy? Load a sample chat to test D1 import.</span>
+              </div>
+              <button
+                type="button"
+                onClick={handleLoadSample}
+                disabled={isSubmitting}
+                className="rounded-lg bg-emerald-600 px-3 py-1.5 font-semibold text-white hover:bg-emerald-500 transition cursor-pointer"
+              >
+                Load Sample LINE Export (.txt)
+              </button>
+            </div>
+          )}
           {error && (
             <div className="flex items-start gap-3 p-4 bg-red-50 border-l-4 border-red-500 rounded-r-lg text-red-700 text-sm">
               <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />

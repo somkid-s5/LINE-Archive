@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440">
+  <rect width="800" height="440" rx="16" fill="#0d1117"/>
+  <text x="36" y="46" fill="#e6edf3" font-family="monospace" font-size="20" font-weight="bold">Bangkok DC1 · Rack A04 Morning Inspection</text>
+  <text x="36" y="70" fill="#10b981" font-family="monospace" font-size="12">ALL SYSTEMS NOMINAL · TEMP 21.4°C · DUAL PDU ONLINE</text>
+  <rect x="48" y="105" width="704" height="62" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="72" y="142" fill="#e6edf3" font-family="monospace" font-size="14">U40-U38  SW-CORE-01 (Cisco 9300) — Uplink 26% · 0 CRC Errors</text>
+  <circle cx="716" cy="136" r="7" fill="#10b981"/>
+  <rect x="48" y="182" width="704" height="62" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="72" y="219" fill="#e6edf3" font-family="monospace" font-size="14">U30-U29  ESXI-PROD-01 (PowerEdge R750) — CPU 42% · RAM 64%</text>
+  <circle cx="716" cy="213" r="7" fill="#10b981"/>
+  <rect x="48" y="259" width="704" height="62" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="72" y="296" fill="#e6edf3" font-family="monospace" font-size="14">U28-U27  ESXI-PROD-02 (PowerEdge R750) — CPU 38% · RAM 59%</text>
+  <circle cx="716" cy="290" r="7" fill="#10b981"/>
+  <rect x="48" y="336" width="704" height="62" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="72" y="373" fill="#e6edf3" font-family="monospace" font-size="14">U20-U18  SAN-PURE-01 (FlashArray//X50) — 0.4ms Latency · 48% Used</text>
+  <circle cx="716" cy="367" r="7" fill="#10b981"/>
+</svg>

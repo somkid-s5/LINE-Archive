@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Hanken_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import DemoBanner from "@/components/demo-banner";
 import "./globals.css";
 
 const hankenGrotesk = Hanken_Grotesk({
@@ -32,7 +33,10 @@ export default function RootLayout({
       lang="en"
       className={`${hankenGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans bg-gray-50 text-gray-900">{children}</body>
+      <body className="min-h-full flex flex-col font-sans bg-gray-50 text-gray-900">
+        <DemoBanner />
+        <div className="flex-1 flex flex-col">{children}</div>
+      </body>
     </html>
   );
 }

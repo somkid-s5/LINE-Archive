@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kebdee-demo-api",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-05",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kebdee-demo-db",
+      "database_id": "622cab0f-af4c-4a66-82d0-077de91ea597"
+    }
+  ]
+}
