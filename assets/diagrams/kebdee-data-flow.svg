@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="386" viewBox="0 0 1000 386" role="img" aria-labelledby="title desc">
+  <title id="title">KebDee archive data flow</title>
+  <desc id="desc">Manual LINE exports and events received by a configured LINE bot enter the Next.js archive through separate endpoints. KebDee stores chat records in SQLite and attachments as local files, displayed in the browser archive and media gallery.</desc>
+  <defs>
+    <marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0l7 3.5L0 7z" fill="#526174"/></marker>
+    <style>
+      text{font-family:system-ui,sans-serif;fill:#1f2937}
+      .title{font-size:27px;font-weight:700}
+      .group{font-size:13px;font-weight:700;letter-spacing:1.2px}
+      .name{font-size:15px;font-weight:700}
+      .detail{font-size:12px;fill:#526174}
+      .arrow{fill:none;stroke:#526174;stroke-width:1.5;marker-end:url(#end)}
+    </style>
+  </defs>
+  <rect width="1000" height="386" fill="#f7faff"/>
+  <text class="title" x="28" y="51">KebDee archive</text>
+  <text class="detail" x="28" y="76">LINE messages and attachments from intake to local access</text>
+  <g stroke-width="1">
+    <rect x="28" y="112" width="202" height="238" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+    <rect x="294" y="112" width="678" height="238" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+    <rect x="48" y="161" width="162" height="61" rx="6" fill="white" stroke="#fdba74"/>
+    <rect x="48" y="258" width="162" height="61" rx="6" fill="white" stroke="#fdba74"/>
+    <rect x="314" y="161" width="192" height="61" rx="6" fill="white" stroke="#a8c5f8"/>
+    <rect x="314" y="258" width="192" height="61" rx="6" fill="white" stroke="#a8c5f8"/>
+    <rect x="571" y="176" width="170" height="128" rx="6" fill="#f5f3ff" stroke="#7c3aed"/>
+    <rect x="796" y="176" width="156" height="128" rx="6" fill="#f0fdfa" stroke="#0f766e"/>
+  </g>
+  <text class="group" x="48" y="139" style="fill:#9a3412">LINE SOURCES</text>
+  <text class="group" x="314" y="139" style="fill:#1d4ed8">SELF-HOSTED KEBDEE</text>
+  <text class="name" x="64" y="186">Manual export</text>
+  <text class="detail" x="64" y="206">Chat text and media</text>
+  <text class="name" x="64" y="283">LINE bot events</text>
+  <text class="detail" x="64" y="303">Configured bot only</text>
+  <text class="name" x="330" y="186">Import endpoint</text>
+  <text class="detail" x="330" y="206">Parse uploaded text and files</text>
+  <text class="name" x="330" y="283">Webhook endpoint</text>
+  <text class="detail" x="330" y="303">Store events and message media</text>
+  <text class="name" x="587" y="205">Local storage</text>
+  <text class="detail" x="587" y="232">SQLite chat records</text>
+  <text class="detail" x="587" y="254">Attachments on disk</text>
+  <text class="name" x="812" y="205">Browser archive</text>
+  <text class="detail" x="812" y="232">Chat search</text>
+  <text class="detail" x="812" y="254">Media gallery</text>
+  <path class="arrow" d="M210 191H313"/>
+  <path class="arrow" d="M210 288H313"/>
+  <path class="arrow" d="M506 191H570"/>
+  <path class="arrow" d="M506 288H570"/>
+  <path class="arrow" d="M741 240H795"/>
+  <text class="detail" x="260" y="178" text-anchor="middle">Upload</text>
+  <text class="detail" x="260" y="275" text-anchor="middle">Webhook</text>
+  <text class="detail" x="767" y="227" text-anchor="middle">Read</text>
+</svg>

@@ -22,42 +22,33 @@
 
 **KebDee** is a self-hosted archive and search dashboard for manually exported LINE chats and events delivered to a configured LINE Messaging API bot. It does not automatically retrieve all personal LINE chat history. It provides a LINE-like Chat Simulator UI to read, search, filter, and inspect text messages, and a folder-based Media Gallery to sort, preview, and download chat media (photos, videos, audio clips, and files).
 
-<p align="center">
-  <img src="docs/images/dashboard.png" alt="KebDee Dashboard UI" width="100%" />
-</p>
-
 ---
 
 ## System flow
 
 Manual imports and webhook events are parsed into local SQLite records and media storage. Webhook capture applies only to events the configured bot is permitted to receive.
 
+![KebDee data flow from LINE inputs to local storage and browser views](assets/diagrams/kebdee-data-flow.svg)
+
 For integration and deployment details, see [SETUP.md](SETUP.md).
 
 ---
 
-## Product previews
+## Product screenshots
 
-The dashboard above is an existing application screenshot with an empty chat list. The following are design mockups, not verified live screenshots:
+Captured from the local app using a SQLite database with synthetic conversations and attachments.
 
-<p align="center">
-  <b>1. Main Chat Simulator Dashboard</b><br/>
-  <img src="stitch_assets/main_dashboard.png" alt="Main Dashboard Preview" width="85%" style="border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);" />
-</p>
+### Chat archive
 
-<br/>
+![KebDee chat archive with a sample conversation](assets/readme/screenshots/chat.webp)
 
-<p align="center">
-  <b>2. Interactive Media Gallery Inspector</b><br/>
-  <img src="stitch_assets/media_gallery.png" alt="Media Gallery Preview" width="85%" style="border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);" />
-</p>
+### Media gallery
 
-<br/>
+![KebDee media gallery with sample attachments](assets/readme/screenshots/gallery.webp)
 
-<p align="center">
-  <b>3. Smart Import Modal (Supports Drag & Drop)</b><br/>
-  <img src="stitch_assets/import_chat.png" alt="Import Modal Preview" width="85%" style="border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);" />
-</p>
+### LINE chat import
+
+![KebDee local archive import dialog](assets/readme/screenshots/import.webp)
 
 ---
 
