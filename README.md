@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  <a href="https://demo-kebdee.smart-th.com"><img src="https://img.shields.io/badge/Live_Edge_Demo-demo--kebdee.smart--th.com-06C755?style=for-the-badge" alt="Live Edge Demo" /></a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js" alt="Next.js" />
   <img src="https://img.shields.io/badge/Prisma-7-2D3748?style=for-the-badge&logo=prisma" alt="Prisma" />
   <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite" alt="SQLite" />
@@ -21,6 +25,14 @@
 ## Overview
 
 **KebDee** is a self-hosted archive and search dashboard for manually exported LINE chats and events delivered to a configured LINE Messaging API bot. It does not automatically retrieve all personal LINE chat history. It provides a LINE-like Chat Simulator UI to read, search, filter, and inspect text messages, and a folder-based Media Gallery to sort, preview, and download chat media (photos, videos, audio clips, and files).
+
+---
+
+## Interactive Edge Demo
+
+- **Live URL:** [https://demo-kebdee.smart-th.com](https://demo-kebdee.smart-th.com)
+- **Architecture:** Next.js UI on Vercel proxying `/api/*` to a Cloudflare Worker + Cloudflare D1 SQLite database (`cloudflare/`).
+- **Features:** 3 pre-seeded Thai/English IT operations LINE chat rooms with attachments, full text/type/sender search, Media Gallery lightbox, 1-click `Load Sample LINE Export (.txt)` in the Import modal, and daily 03:00 UTC+7 automatic reset (`.github/workflows/demo-reset.yml`).
 
 ---
 
